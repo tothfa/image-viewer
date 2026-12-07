@@ -1,5 +1,9 @@
 import java.io.File;
 
+import explorer.DirectoryExplorer;
+import generator.HtmlGenerator;
+import model.Directory;
+
 public class Main {
 
     static void main(String[] args) {
@@ -8,20 +12,20 @@ public class Main {
             return;
         }
 
-        File rootFile = new File(args[0]);
-        if (!rootFile.isDirectory()){
+        File rootDirectoryFile = new File(args[0]);
+        if (!rootDirectoryFile.isDirectory()){
             System.out.println("Hiba: adjon meg egy érvényes könyvtárat.");
             return;
         }else{
             System.out.println("Sikeres könyvtárbeolvasás.");
         }
 
-        DirectoryExplorer explorer = new DirectoryExplorer();
+        DirectoryExplorer directoryExplorer = new DirectoryExplorer();
 
-        Directory root = explorer.explore(rootFile);
+        Directory rootDirectory = directoryExplorer.scanDirectoryTree(rootDirectoryFile);
 
-        HtmlGenerator generator = new HtmlGenerator();
+        HtmlGenerator htmlGenerator = new HtmlGenerator();
 
-        generator.generate(root);
+        htmlGenerator.generateHtmlFiles(rootDirectory);
     }
 }
